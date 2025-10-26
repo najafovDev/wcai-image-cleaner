@@ -1,0 +1,19 @@
+name: Release ZIP
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build ZIP
+        run: bash .github/scripts/build-zip.sh
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: wcai-image-cleaner
+          path: dist/*.zip
